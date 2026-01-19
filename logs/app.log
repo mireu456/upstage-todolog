@@ -1,0 +1,165 @@
+[2026-01-19 11:41:25] Started server process [15020]
+[2026-01-19 11:41:25] Waiting for application startup.
+[2026-01-19 11:41:25] Application startup complete.
+[2026-01-19 11:41:26] Started server process [8612]
+[2026-01-19 11:41:26] Waiting for application startup.
+[2026-01-19 11:41:26] Application startup complete.
+[2026-01-19 11:42:55] 127.0.0.1:63338 - "POST /todos HTTP/1.1" 500
+[2026-01-19 11:42:55] Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\sesac\Desktop\pjt\upstage-todo-log\.venv\Lib\site-packages\mysql\connector\network.py", line 795, in open_connection
+    self.sock.connect(sockaddr)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+ConnectionRefusedError: [WinError 10061] 대상 컴퓨터에서 연결을 거부했으므로 연결하지 못했습니다
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\sesac\Desktop\pjt\upstage-todo-log\.venv\Lib\site-packages\uvicorn\protocols\http\h11_impl.py", line 410, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.scope, self.receive, self.send
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\sesac\Desktop\pjt\upstage-todo-log\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sesac\Desktop\pjt\upstage-todo-log\.venv\Lib\site-packages\fastapi\applications.py", line 1135, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\sesac\Desktop\pjt\upstage-todo-log\.venv\Lib\site-packages\starlette\applications.py", line 107, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\sesac\Desktop\pjt\upstage-todo-log\.venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\sesac\Desktop\pjt\upstage-todo-log\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\sesac\Desktop\pjt\upstage-todo-log\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\sesac\Desktop\pjt\upstage-todo-log\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\sesac\Desktop\pjt\upstage-todo-log\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\sesac\Desktop\pjt\upstage-todo-log\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\sesac\Desktop\pjt\upstage-todo-log\.venv\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\sesac\Desktop\pjt\upstage-todo-log\.venv\Lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\sesac\Desktop\pjt\upstage-todo-log\.venv\Lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\sesac\Desktop\pjt\upstage-todo-log\.venv\Lib\site-packages\fastapi\routing.py", line 115, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\sesac\Desktop\pjt\upstage-todo-log\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\sesac\Desktop\pjt\upstage-todo-log\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\sesac\Desktop\pjt\upstage-todo-log\.venv\Lib\site-packages\fastapi\routing.py", line 101, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\sesac\Desktop\pjt\upstage-todo-log\.venv\Lib\site-packages\fastapi\routing.py", line 355, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\sesac\Desktop\pjt\upstage-todo-log\.venv\Lib\site-packages\fastapi\routing.py", line 243, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sesac\Desktop\pjt\upstage-todo-log\main.py", line 109, in create_todo
+    conn = get_db()
+  File "C:\Users\sesac\Desktop\pjt\upstage-todo-log\main.py", line 68, in get_db
+    return mysql.connector.connect(
+           ~~~~~~~~~~~~~~~~~~~~~~~^
+        host="localhost",
+        ^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        database="llmagent"
+        ^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\sesac\Desktop\pjt\upstage-todo-log\.venv\Lib\site-packages\mysql\connector\pooling.py", line 323, in connect
+    return MySQLConnection(*args, **kwargs)
+  File "C:\Users\sesac\Desktop\pjt\upstage-todo-log\.venv\Lib\site-packages\mysql\connector\connection.py", line 185, in __init__
+    self.connect(**kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\sesac\Desktop\pjt\upstage-todo-log\.venv\Lib\site-packages\mysql\connector\abstracts.py", line 1604, in connect
+    self._open_connection()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\sesac\Desktop\pjt\upstage-todo-log\.venv\Lib\site-packages\mysql\connector\connection.py", line 411, in _open_connection
+    raise err
+  File "C:\Users\sesac\Desktop\pjt\upstage-todo-log\.venv\Lib\site-packages\mysql\connector\connection.py", line 382, in _open_connection
+    self._socket.open_connection()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\sesac\Desktop\pjt\upstage-todo-log\.venv\Lib\site-packages\mysql\connector\network.py", line 806, in open_connection
+    raise InterfaceError(
+    ...<2 lines>...
+    ) from err
+mysql.connector.errors.InterfaceError: 2003: Can't connect to MySQL server on 'localhost:3306' (Errno 10061: 대상 컴퓨터에서 연결을 거부했으므로 연결하지 못했습니다)
+[2026-01-19 11:43:48] Shutting down
+[2026-01-19 11:43:48] Waiting for application shutdown.
+[2026-01-19 11:43:48] Application shutdown complete.
+[2026-01-19 11:43:48] Finished server process [15020]
+[2026-01-19 11:43:49] Started server process [5432]
+[2026-01-19 11:43:49] Waiting for application startup.
+[2026-01-19 11:43:49] Application startup complete.
+[2026-01-19 11:43:52] Shutting down
+[2026-01-19 11:43:52] Waiting for application shutdown.
+[2026-01-19 11:43:52] Application shutdown complete.
+[2026-01-19 11:43:52] Finished server process [8612]
+[2026-01-19 11:43:53] Started server process [8788]
+[2026-01-19 11:43:53] Waiting for application startup.
+[2026-01-19 11:43:53] Application startup complete.
+[2026-01-19 11:44:05] package: mysql.connector.plugins
+[2026-01-19 11:44:05] plugin_name: caching_sha2_password
+[2026-01-19 11:44:05] AUTHENTICATION_PLUGIN_CLASS: MySQLCachingSHA2PasswordAuthPlugin
+[2026-01-19 11:44:05] 새로운 할 일 생성 완료: ID {todo_id}
+[2026-01-19 11:44:05] 127.0.0.1:62304 - "POST /todos HTTP/1.1" 200
+[2026-01-19 13:31:19] 127.0.0.1:57619 - "GET /docs HTTP/1.1" 200
+[2026-01-19 13:31:19] 127.0.0.1:57619 - "GET /openapi.json HTTP/1.1" 200
+[2026-01-19 13:31:26] 127.0.0.1:63270 - "GET /todos HTTP/1.1" 200
+[2026-01-19 13:40:32] 새로운 할 일 생성 완료: ID {todo_id}
+[2026-01-19 13:40:32] 127.0.0.1:59551 - "POST /todos HTTP/1.1" 200
+[2026-01-19 13:42:16] 새로운 할 일 생성 완료: ID {todo_id}
+[2026-01-19 13:42:16] 127.0.0.1:51354 - "POST /todos HTTP/1.1" 200
+[2026-01-19 13:43:01] Started server process [13500]
+[2026-01-19 13:43:01] Waiting for application startup.
+[2026-01-19 13:43:01] Application startup complete.
+[2026-01-19 13:44:35] 새로운 할 일 생성 완료: ID {todo_id}
+[2026-01-19 13:44:35] 127.0.0.1:64818 - "POST /todos HTTP/1.1" 200
+[2026-01-19 13:46:02] 새로운 할 일 생성 완료: ID {todo_id}
+[2026-01-19 13:46:02] 127.0.0.1:64830 - "POST /todos HTTP/1.1" 200
+[2026-01-19 13:46:54] 새로운 할 일 생성 완료: ID {todo_id}
+[2026-01-19 13:46:54] 127.0.0.1:58100 - "POST /todos HTTP/1.1" 200
+[2026-01-19 13:54:16] Shutting down
+[2026-01-19 13:54:16] Waiting for application shutdown.
+[2026-01-19 13:54:16] Application shutdown complete.
+[2026-01-19 13:54:16] Finished server process [5432]
+2026-01-19 13:54:17,428 | INFO | uvicorn.error | Started server process [22864]
+2026-01-19 13:54:17,428 | INFO | uvicorn.error | Waiting for application startup.
+2026-01-19 13:54:17,428 | INFO | uvicorn.error | Application startup complete.
+2026-01-19 13:57:32,136 | INFO | uvicorn.error | Shutting down
+2026-01-19 13:57:32,245 | INFO | uvicorn.error | Waiting for application shutdown.
+2026-01-19 13:57:32,246 | INFO | uvicorn.error | Application shutdown complete.
+2026-01-19 13:57:32,246 | INFO | uvicorn.error | Finished server process [22864]
+2026-01-19 13:57:32,808 | INFO | uvicorn.error | Started server process [1544]
+2026-01-19 13:57:32,809 | INFO | uvicorn.error | Waiting for application startup.
+2026-01-19 13:57:32,809 | INFO | uvicorn.error | Application startup complete.
+[2026-01-19 13:57:34] Shutting down
+[2026-01-19 13:57:34] Waiting for application shutdown.
+[2026-01-19 13:57:34] Application shutdown complete.
+[2026-01-19 13:57:34] Finished server process [13500]
+2026-01-19 13:57:35,090 | INFO | uvicorn.error | Started server process [22860]
+2026-01-19 13:57:35,090 | INFO | uvicorn.error | Waiting for application startup.
+2026-01-19 13:57:35,090 | INFO | uvicorn.error | Application startup complete.
+2026-01-19 13:57:52,169 | INFO | mysql.connector | package: mysql.connector.plugins
+2026-01-19 13:57:52,169 | INFO | mysql.connector | plugin_name: caching_sha2_password
+2026-01-19 13:57:52,169 | INFO | mysql.connector | AUTHENTICATION_PLUGIN_CLASS: MySQLCachingSHA2PasswordAuthPlugin
+2026-01-19 13:57:52,185 | INFO | root | 새로운 할 일 생성 완료: ID 17
+2026-01-19 13:57:52,187 | INFO | uvicorn.access | 127.0.0.1:64004 - "POST /todos HTTP/1.1" 200
+2026-01-19 14:06:48,736 | INFO | uvicorn.error | Started server process [22508]
+2026-01-19 14:06:48,736 | INFO | uvicorn.error | Waiting for application startup.
+2026-01-19 14:06:48,736 | INFO | uvicorn.error | Application startup complete.
+2026-01-19 14:06:50,955 | INFO | uvicorn.error | Shutting down
+2026-01-19 14:06:51,064 | INFO | uvicorn.error | Waiting for application shutdown.
+2026-01-19 14:06:51,065 | INFO | uvicorn.error | Application shutdown complete.
+2026-01-19 14:06:51,065 | INFO | uvicorn.error | Finished server process [22508]
